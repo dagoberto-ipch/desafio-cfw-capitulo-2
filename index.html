@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafío Teológico: Confesión de Fe de Westminster - Cap. 2</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fdfbf7',
+                            100: '#f7f2e8',
+                            200: '#eedfca',
+                            300: '#e3c8a4',
+                            400: '#d5aa7a',
+                            500: '#c58b54',
+                            600: '#ab6e3f',
+                            700: '#8c5333',
+                            800: '#72432d',
+                            900: '#5e3828',
+                            dark: '#1e1b18'
+                        },
+                        reformed: {
+                            navy: '#1b2a4a',
+                            gold: '#d4af37',
+                            burgundy: '#5c1d24',
+                            sage: '#3d5a45',
+                            parchment: '#f9f6f0'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Cinzel', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .parchment-bg {
+            background-color: #f9f6f0;
+            background-image: radial-gradient(#d4af37 0.5px, transparent 0.5px), radial-gradient(#d4af37 0.5px, #f9f6f0 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            background-opacity: 0.15;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 30px -5px rgba(27, 42, 74, 0.25), 0 4px 10px -2px rgba(27, 42, 74, 0.1);
+        }
+        .text-glow {
+            text-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-800 font-sans min-h-full flex flex-col selection:bg-amber-200 selection:text-amber-900">
+
+    <header class="bg-reformed-navy text-white border-b-4 border-reformed-gold sticky top-0 z-50 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('dashboard')">
+                <div class="w-10 h-10 rounded-full bg-reformed-gold/20 border border-reformed-gold flex items-center justify-center text-reformed-gold font-serif text-xl font-bold">
+                    <i class="fa-solid fa-scroll"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif font-bold text-base sm:text-lg text-amber-100 tracking-wide">CFW CAPÍTULO 2: DE DIOS Y LA TRINIDAD</h1>
+                    <p class="text-xs text-amber-300/80 hidden sm:block">Pausa Activa para Catecúmenos • Iglesia Presbiteriana</p>
+                </div>
+            </div>
+
+            <!-- Scoreboard & Controls -->
+            <div class="flex items-center space-x-2 sm:space-x-4">
+                <!-- Team Score Tracker Pills -->
+                <div id="teamScoresBar" class="hidden md:flex items-center space-x-2 bg-slate-800/80 px-3 py-1.5 rounded-full border border-slate-700 text-xs">
+                    <span class="font-semibold text-slate-400">Equipos:</span>
+                    <div class="flex items-center space-x-1 px-2 py-0.5 bg-blue-900/60 rounded-full border border-blue-500/40 text-blue-200">
+                        <i class="fa-solid fa-shield-halved text-blue-400"></i>
+                        <span>Escocia: <strong id="scoreTeamA">0</strong></span>
+                    </div>
+                    <div class="flex items-center space-x-1 px-2 py-0.5 bg-amber-900/60 rounded-full border border-amber-500/40 text-amber-200">
+                        <i class="fa-solid fa-crown text-amber-400"></i>
+                        <span>Ginebra: <strong id="scoreTeamB">0</strong></span>
+                    </div>
+                    <div class="flex items-center space-x-1 px-2 py-0.5 bg-emerald-900/60 rounded-full border border-emerald-500/40 text-emerald-200">
+                        <i class="fa-solid fa-book-bible text-emerald-400"></i>
+                        <span>Westminster: <strong id="scoreTeamC">0</strong></span>
+                    </div>
+                </div>
+
+                <!-- Global Sound & Mode Settings -->
+                <button id="soundBtn" onclick="toggleSound()" class="p-2 text-slate-300 hover:text-amber-300 rounded-lg bg-slate-800 hover:bg-slate-700 transition" title="Alternar Sonido">
+                    <i class="fa-solid fa-volume-high" id="soundIcon"></i>
+                </button>
+                <button onclick="toggleTeamModal()" class="px-3 py-1.5 text-xs font-semibold bg-reformed-gold/20 hover:bg-reformed-gold/30 text-amber-300 border border-reformed-gold/50 rounded-lg transition flex items-center space-x-1.5">
+                    <i class="fa-solid fa-users"></i>
+                    <span class="hidden sm:inline">Equipos</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col justify-center">
+
+        <!-- DASHBOARD VIEW -->
+        <div id="dashboardView" class="space-y-8 animate-fadeIn">
+            <div class="text-center space-y-3 max-w-3xl mx-auto">
+                <span class="inline-block px-3 py-1 bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold tracking-widest uppercase rounded-full">
+                    Confesión de Fe de Westminster • Cap. 2
+                </span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-slate-100 tracking-tight">
+                    Desafío: De Dios y la Santísima Trinidad
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                    Seleccione una modalidad de juego para repasar los atributos de Dios, su naturaleza autosuficiente y el misterio trinitario de manera interactiva.
+                </p>
+            </div>
+
+            <!-- Game Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-2">
+
+                <!-- Mode 1: Trivia de Atributos -->
+                <div onclick="startTriviaMode()" class="group relative bg-slate-800 hover:bg-slate-700/80 border-2 border-slate-700 hover:border-amber-500/80 rounded-2xl p-6 transition-all duration-300 cursor-pointer card-shadow flex flex-col justify-between transform hover:-translate-y-1">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-slate-100 group-hover:text-amber-300 transition">Reto de Trivia</h3>
+                            <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                                Preguntas sobre la naturaleza de Dios, sus atributos, la Trinidad y las relaciones eternas con citas bíblicas.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-6 flex items-center text-amber-400 font-semibold text-sm">
+                        <span>Iniciar Trivia</span>
+                        <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Mode 2: Verdad o Mito Teológico -->
+                <div onclick="startTrueFalseMode()" class="group relative bg-slate-800 hover:bg-slate-700/80 border-2 border-slate-700 hover:border-emerald-500/80 rounded-2xl p-6 transition-all duration-300 cursor-pointer card-shadow flex flex-col justify-between transform hover:-translate-y-1">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-slate-100 group-hover:text-emerald-300 transition">Verdad o Mito</h3>
+                            <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                                Afirmaciones rápidas de Verdadero o Falso para evaluar malentendidos o doctrinas erróneas sobre Dios.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-6 flex items-center text-emerald-400 font-semibold text-sm">
+                        <span>Iniciar Desafío</span>
+                        <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Mode 3: Clasificador de Atributos -->
+                <div onclick="startSorterMode()" class="group relative bg-slate-800 hover:bg-slate-700/80 border-2 border-slate-700 hover:border-blue-500/80 rounded-2xl p-6 transition-all duration-300 cursor-pointer card-shadow flex flex-col justify-between transform hover:-translate-y-1">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 rounded-xl bg-blue-500/20 border border-blue-500/40 flex items-center justify-center text-blue-400 text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-arrows-split-up-and-left"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-slate-100 group-hover:text-blue-300 transition">Clasificador Divino</h3>
+                            <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                                Separe los atributos de Dios entre <strong>Incomunicables</strong> (sólo de Dios) y <strong>Comunicables</strong> (reflejados en el ser humano).
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-6 flex items-center text-blue-400 font-semibold text-sm">
+                        <span>Clasificar Atributos</span>
+                        <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Mode 4: Ruleta de Diálogo Teológico -->
+                <div onclick="startWheelMode()" class="group relative bg-slate-800 hover:bg-slate-700/80 border-2 border-slate-700 hover:border-purple-500/80 rounded-2xl p-6 transition-all duration-300 cursor-pointer card-shadow flex flex-col justify-between transform hover:-translate-y-1">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 rounded-xl bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-purple-400 text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-arrows-spin"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-slate-100 group-hover:text-purple-300 transition">Ruleta de Diálogo</h3>
+                            <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                                Preguntas de aplicación pastoral y vida práctica para reflexionar en parejas o con la clase.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-6 flex items-center text-purple-400 font-semibold text-sm">
+                        <span>Girar Ruleta</span>
+                        <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Class Facilitator Banner -->
+            <div class="bg-gradient-to-r from-reformed-navy via-slate-800 to-slate-900 border border-reformed-gold/30 rounded-2xl p-6 flex flex-col md:flex-row items-center justify-between gap-4 shadow-xl">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 rounded-full bg-reformed-gold/10 border border-reformed-gold/40 flex items-center justify-center text-reformed-gold text-2xl shrink-0">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-serif text-slate-200 font-bold text-base">Orientación para el Profesor / Pastor</h4>
+                        <p class="text-slate-400 text-xs sm:text-sm mt-0.5">Use el modo de asignación de puntos para motivar la participación por equipos. Cada respuesta incluye su fundamento confesional y cita bíblica.</p>
+                    </div>
+                </div>
+                <button onclick="resetScores()" class="px-4 py-2 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600 rounded-lg transition whitespace-nowrap">
+                    <i class="fa-solid fa-rotate-left mr-1"></i> Reiniciar Marcador
+                </button>
+            </div>
+        </div>
+
+        <!-- TRIVIA VIEW -->
+        <div id="triviaView" class="hidden max-w-3xl mx-auto w-full space-y-6 animate-fadeIn">
+            <div class="flex items-center justify-between">
+                <button onclick="switchTab('dashboard')" class="text-slate-400 hover:text-white text-sm font-semibold flex items-center space-x-2 transition">
+                    <i class="fa-solid fa-chevron-left"></i>
+                    <span>Volver al Menú</span>
+                </button>
+                <div class="flex items-center space-x-3">
+                    <span id="triviaProgressText" class="text-xs font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-full">Pregunta 1 de 7</span>
+                    <span id="triviaScoreBadge" class="text-xs font-bold text-slate-200 bg-slate-800 border border-slate-700 px-3 py-1 rounded-full">Puntos: 0</span>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 sm:p-8 card-shadow space-y-6">
+                <!-- Question Title -->
+                <div class="space-y-2">
+                    <span id="triviaCategory" class="text-xs font-bold text-amber-400 uppercase tracking-widest">CFW Cap. 2 • Párrafo 1</span>
+                    <h3 id="triviaQuestionText" class="font-serif text-xl sm:text-2xl font-bold text-slate-100 leading-snug">
+                        ¿Cargando pregunta...?
+                    </h3>
+                </div>
+
+                <!-- Answer Options -->
+                <div id="triviaOptionsContainer" class="grid grid-cols-1 gap-3">
+                    <!-- Options populated by JS -->
+                </div>
+
+                <!-- Pastoral Explanation Box (Initially Hidden) -->
+                <div id="triviaExplanationBox" class="hidden bg-slate-900/90 border border-amber-500/40 rounded-xl p-5 space-y-2 animate-fadeIn">
+                    <div class="flex items-center space-x-2 text-amber-400 font-serif font-bold text-sm">
+                        <i class="fa-solid fa-scroll"></i>
+                        <span>Enseñanza de la Confesión de Fe de Westminster:</span>
+                    </div>
+                    <p id="triviaExplanationText" class="text-slate-300 text-sm leading-relaxed">
+                        Explicación detallada de la respuesta...
+                    </p>
+                    <div id="triviaScriptureRef" class="text-xs font-semibold text-amber-300/80 pt-1 italic">
+                        <!-- Bible verse reference -->
+                    </div>
+                </div>
+
+                <!-- Footer & Action Buttons -->
+                <div class="pt-2 flex items-center justify-between border-t border-slate-700/60">
+                    <!-- Select Active Team to Award Points -->
+                    <div class="flex items-center space-x-2">
+                        <span class="text-xs text-slate-400 hidden sm:inline">Punto para:</span>
+                        <select id="triviaTeamSelect" class="bg-slate-900 text-amber-300 text-xs font-semibold border border-slate-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-amber-500">
+                            <option value="A">Equipo Escocia</option>
+                            <option value="B">Equipo Ginebra</option>
+                            <option value="C">Equipo Westminster</option>
+                        </select>
+                    </div>
+
+                    <button id="triviaNextBtn" onclick="nextTriviaQuestion()" class="hidden px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm rounded-xl transition shadow-lg flex items-center space-x-2">
+                        <span>Siguiente Pregunta</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TRUE / FALSE VIEW -->
+        <div id="tfView" class="hidden max-w-2xl mx-auto w-full space-y-6 animate-fadeIn">
+            <div class="flex items-center justify-between">
+                <button onclick="switchTab('dashboard')" class="text-slate-400 hover:text-white text-sm font-semibold flex items-center space-x-2 transition">
+                    <i class="fa-solid fa-chevron-left"></i>
+                    <span>Volver al Menú</span>
+                </button>
+                <span id="tfProgressText" class="text-xs font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full">Caso 1 de 6</span>
+            </div>
+
+            <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 sm:p-8 card-shadow space-y-6 text-center">
+                <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-3xl flex items-center justify-center mx-auto">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                </div>
+
+                <div class="space-y-3">
+                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">¿Verdad o Mito Teológico?</span>
+                    <h3 id="tfStatementText" class="font-serif text-xl sm:text-2xl font-bold text-slate-100 leading-snug">
+                        ¿Cargando enunciado...?
+                    </h3>
+                </div>
+
+                <!-- True / False Big Buttons -->
+                <div id="tfButtonsGroup" class="grid grid-cols-2 gap-4 pt-4">
+                    <button onclick="answerTrueFalse(true)" class="py-4 bg-emerald-950/60 hover:bg-emerald-800/80 border-2 border-emerald-500 text-emerald-200 font-bold text-lg rounded-xl transition flex flex-col items-center justify-center space-y-1">
+                        <i class="fa-solid fa-circle-check text-2xl text-emerald-400"></i>
+                        <span>VERDADERO</span>
+                    </button>
+                    <button onclick="answerTrueFalse(false)" class="py-4 bg-rose-950/60 hover:bg-rose-800/80 border-2 border-rose-500 text-rose-200 font-bold text-lg rounded-xl transition flex flex-col items-center justify-center space-y-1">
+                        <i class="fa-solid fa-circle-xmark text-2xl text-rose-400"></i>
+                        <span>MITO / FALSO</span>
+                    </button>
+                </div>
+
+                <!-- Feedback Box -->
+                <div id="tfFeedbackBox" class="hidden text-left bg-slate-900 border border-slate-700 rounded-xl p-5 space-y-2 animate-fadeIn">
+                    <div id="tfResultBadge" class="font-bold text-base flex items-center space-x-2">
+                        <!-- Result icon + status -->
+                    </div>
+                    <p id="tfExplanationText" class="text-slate-300 text-sm leading-relaxed">
+                        Explicación pastoral...
+                    </p>
+                </div>
+
+                <!-- Next Button & Team Selector -->
+                <div class="pt-2 flex items-center justify-between border-t border-slate-700/60">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-xs text-slate-400 hidden sm:inline">Punto para:</span>
+                        <select id="tfTeamSelect" class="bg-slate-900 text-emerald-300 text-xs font-semibold border border-slate-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-emerald-500">
+                            <option value="A">Equipo Escocia</option>
+                            <option value="B">Equipo Ginebra</option>
+                            <option value="C">Equipo Westminster</option>
+                        </select>
+                    </div>
+                    <button id="tfNextBtn" onclick="nextTFQuestion()" class="hidden px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm rounded-xl transition shadow-lg flex items-center space-x-2">
+                        <span>Siguiente Afirmación</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ATTRIBUTE CLASSIFIER VIEW -->
+        <div id="sorterView" class="hidden max-w-3xl mx-auto w-full space-y-6 animate-fadeIn">
+            <div class="flex items-center justify-between">
+                <button onclick="switchTab('dashboard')" class="text-slate-400 hover:text-white text-sm font-semibold flex items-center space-x-2 transition">
+                    <i class="fa-solid fa-chevron-left"></i>
+                    <span>Volver al Menú</span>
+                </button>
+                <div class="flex items-center space-x-3">
+                    <span id="sorterProgressText" class="text-xs font-semibold text-blue-300 bg-blue-500/10 border border-blue-500/30 px-3 py-1 rounded-full">Atributo 1 de 8</span>
+                    <span id="sorterScoreText" class="text-xs font-bold text-blue-400 bg-slate-800 border border-slate-700 px-3 py-1 rounded-full">Aciertos: 0</span>
+                </div>
+            </div>
+
+            <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 sm:p-8 card-shadow space-y-6">
+                <div class="text-center space-y-2 border-b border-slate-700 pb-4">
+                    <span class="text-xs font-bold text-blue-400 uppercase tracking-widest">CFW Cap. 2 • Párrafo 1</span>
+                    <h3 class="font-serif text-2xl font-bold text-slate-100">Clasificador de Atributos Divinos</h3>
+                    <p class="text-slate-400 text-xs sm:text-sm">
+                        Determine si el siguiente atributo de Dios es <strong>Incomunicable</strong> (sólo pertenece a Dios) o <strong>Comunicable</strong> (reflejado en el hombre).
+                    </p>
+                </div>
+
+                <!-- Current Attribute Card -->
+                <div class="bg-slate-900 border-2 border-blue-500/40 rounded-2xl p-6 text-center space-y-3 shadow-inner">
+                    <div id="attributeBadge" class="inline-block text-xs font-bold uppercase tracking-wider text-blue-300 bg-blue-950 px-3 py-1 rounded-full border border-blue-500/30">
+                        Atributo Teológico
+                    </div>
+                    <h4 id="attributeTitle" class="font-serif text-3xl font-extrabold text-amber-300 tracking-wide">
+                        Inmutable
+                    </h4>
+                    <p id="attributeDesc" class="text-slate-300 text-sm max-w-lg mx-auto">
+                        No cambia jamás en su ser, carácter, propósitos ni promesas.
+                    </p>
+                </div>
+
+                <!-- Category Choices -->
+                <div id="sorterButtons" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <button onclick="classifyAttribute('incomunicable')" class="p-5 bg-purple-950/50 hover:bg-purple-900/80 border-2 border-purple-500/60 rounded-xl text-left space-y-1 transition group">
+                        <div class="flex items-center justify-between text-purple-300 font-serif font-bold text-base">
+                            <span>INCOMUNICABLE</span>
+                            <i class="fa-solid fa-lock text-purple-400 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <p class="text-slate-400 text-xs">Exclusivo de Dios. No puede compartirse con las criaturas (Ej: Eternidad, Inmensidad).</p>
+                    </button>
+
+                    <button onclick="classifyAttribute('comunicable')" class="p-5 bg-teal-950/50 hover:bg-teal-900/80 border-2 border-teal-500/60 rounded-xl text-left space-y-1 transition group">
+                        <div class="flex items-center justify-between text-teal-300 font-serif font-bold text-base">
+                            <span>COMUNICABLE</span>
+                            <i class="fa-solid fa-heart text-teal-400 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <p class="text-slate-400 text-xs">Reflejado de forma finita en los seres humanos creados a su imagen (Ej: Amor, Justicia).</p>
+                    </button>
+                </div>
+
+                <!-- Sorter Feedback Box -->
+                <div id="sorterFeedback" class="hidden bg-slate-900 border border-slate-700 rounded-xl p-5 space-y-2 animate-fadeIn">
+                    <div id="sorterBadge" class="font-bold text-sm flex items-center space-x-2"></div>
+                    <p id="sorterExplanation" class="text-slate-300 text-sm leading-relaxed"></p>
+                </div>
+
+                <!-- Next Sorter Button -->
+                <div class="pt-2 flex items-center justify-between border-t border-slate-700/60">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-xs text-slate-400 hidden sm:inline">Punto para:</span>
+                        <select id="sorterTeamSelect" class="bg-slate-900 text-blue-300 text-xs font-semibold border border-slate-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-blue-500">
+                            <option value="A">Equipo Escocia</option>
+                            <option value="B">Equipo Ginebra</option>
+                            <option value="C">Equipo Westminster</option>
+                        </select>
+                    </div>
+                    <button id="sorterNextBtn" onclick="nextAttribute()" class="hidden px-5 py-2.5 bg-blue-500 hover:bg-blue-400 text-slate-950 font-bold text-sm rounded-xl transition shadow-lg flex items-center space-x-2">
+                        <span>Siguiente Atributo</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- WHEEL OF DISCUSSION VIEW -->
+        <div id="wheelView" class="hidden max-w-3xl mx-auto w-full space-y-6 animate-fadeIn">
+            <div class="flex items-center justify-between">
+                <button onclick="switchTab('dashboard')" class="text-slate-400 hover:text-white text-sm font-semibold flex items-center space-x-2 transition">
+                    <i class="fa-solid fa-chevron-left"></i>
+                    <span>Volver al Menú</span>
+                </button>
+                <span class="text-xs font-semibold text-purple-300 bg-purple-500/10 border border-purple-500/30 px-3 py-1 rounded-full">Reflexión Pastoral y Práctica</span>
+            </div>
+
+            <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 sm:p-8 card-shadow text-center space-y-6">
+                <div class="space-y-1">
+                    <h3 class="font-serif text-2xl font-bold text-slate-100">Ruleta de Diálogo Teológico</h3>
+                    <p class="text-slate-400 text-sm">Gire la rueda para seleccionar un tema de aplicación práctica sobre Dios y la Trinidad para conversar en la clase.</p>
+                </div>
+
+                <!-- Wheel Canvas Container -->
+                <div class="relative w-72 h-72 sm:w-80 sm:h-80 mx-auto my-4">
+                    <!-- Arrow pointer -->
+                    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 z-20 text-amber-400 text-3xl filter drop-shadow">
+                        <i class="fa-solid fa-caret-down"></i>
+                    </div>
+                    <canvas id="wheelCanvas" width="320" height="320" class="w-full h-full rounded-full shadow-2xl border-4 border-slate-700"></canvas>
+                </div>
+
+                <button id="spinBtn" onclick="spinWheel()" class="px-8 py-3.5 bg-purple-600 hover:bg-purple-500 text-white font-bold text-base rounded-xl shadow-lg transition transform hover:scale-105 active:scale-95 flex items-center justify-center space-x-2 mx-auto">
+                    <i class="fa-solid fa-arrows-spin"></i>
+                    <span>¡GIRAR RULETA!</span>
+                </button>
+
+                <!-- Discussion Question Display Box -->
+                <div id="wheelQuestionBox" class="hidden bg-slate-900 border border-purple-500/40 rounded-xl p-6 space-y-3 animate-fadeIn text-left">
+                    <div class="flex items-center space-x-2 text-purple-400 font-serif font-bold text-sm">
+                        <i class="fa-solid fa-comments"></i>
+                        <span>Pregunta de Diálogo para los Catecúmenos:</span>
+                    </div>
+                    <h4 id="wheelQuestionText" class="font-serif text-lg font-bold text-slate-100 leading-relaxed">
+                        ¿Pregunta seleccionada...?
+                    </h4>
+                    <p id="wheelQuestionHint" class="text-slate-400 text-xs italic">
+                        Sugerencia para el profesor: Dé 2 a 3 minutos para responder en parejas o de manera abierta en el salón.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- TEAM SCORE MODAL -->
+    <div id="teamModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+                <h3 class="font-serif text-xl font-bold text-slate-100 flex items-center space-x-2">
+                    <i class="fa-solid fa-users text-amber-400"></i>
+                    <span>Marcador de Equipos de Clase</span>
+                </h3>
+                <button onclick="toggleTeamModal()" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Team Escocia -->
+                <div class="flex items-center justify-between p-3 bg-blue-950/40 border border-blue-500/30 rounded-xl">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-shield-halved text-blue-400 text-xl"></i>
+                        <span class="font-semibold text-slate-200 text-sm">Equipo Escocia</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="updateScore('A', -1)" class="w-8 h-8 bg-slate-800 text-slate-300 hover:bg-slate-700 rounded-lg font-bold">-</button>
+                        <span id="modalScoreA" class="font-serif font-bold text-blue-300 text-lg w-8 text-center">0</span>
+                        <button onclick="updateScore('A', 1)" class="w-8 h-8 bg-blue-600 text-white hover:bg-blue-500 rounded-lg font-bold">+</button>
+                    </div>
+                </div>
+
+                <!-- Team Ginebra -->
+                <div class="flex items-center justify-between p-3 bg-amber-950/40 border border-amber-500/30 rounded-xl">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-crown text-amber-400 text-xl"></i>
+                        <span class="font-semibold text-slate-200 text-sm">Equipo Ginebra</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="updateScore('B', -1)" class="w-8 h-8 bg-slate-800 text-slate-300 hover:bg-slate-700 rounded-lg font-bold">-</button>
+                        <span id="modalScoreB" class="font-serif font-bold text-amber-300 text-lg w-8 text-center">0</span>
+                        <button onclick="updateScore('B', 1)" class="w-8 h-8 bg-amber-600 text-white hover:bg-amber-500 rounded-lg font-bold">+</button>
+                    </div>
+                </div>
+
+                <!-- Team Westminster -->
+                <div class="flex items-center justify-between p-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-book-bible text-emerald-400 text-xl"></i>
+                        <span class="font-semibold text-slate-200 text-sm">Equipo Westminster</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="updateScore('C', -1)" class="w-8 h-8 bg-slate-800 text-slate-300 hover:bg-slate-700 rounded-lg font-bold">-</button>
+                        <span id="modalScoreC" class="font-serif font-bold text-emerald-300 text-lg w-8 text-center">0</span>
+                        <button onclick="updateScore('C', 1)" class="w-8 h-8 bg-emerald-600 text-white hover:bg-emerald-500 rounded-lg font-bold">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex gap-2">
+                <button onclick="resetScores()" class="flex-1 py-2 bg-slate-700 hover:bg-slate-600 text-slate-300 font-semibold text-xs rounded-xl">
+                    Reiniciar
+                </button>
+                <button onclick="toggleTeamModal()" class="flex-1 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs rounded-xl">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-slate-950 text-slate-400 border-t border-slate-800 py-4 px-4 text-center text-xs">
+        <p>Iglesia Presbiteriana • Material Pedagógico de Pausa Activa basado en el Capítulo 2 de la Confesión de Fe de Westminster</p>
+    </footer>
+
+    <script>
+        /* ----------------------------------------------------
+           DATA BANKS FOR CFW CHAPTER 2 (DE DIOS Y LA TRINIDAD)
+        ---------------------------------------------------- */
+        
+        // 1. Trivia Questions Data (CFW Cap. 2)
+        const triviaQuestions = [
+            {
+                category: "CFW Cap. 2 • Párrafo 1",
+                question: "¿Qué significa que Dios es 'Espíritu purísimo e invisible'?",
+                options: [
+                    "Que Dios no posee un cuerpo físico, por lo que prohibimos adorar imágenes creadas por hombres.",
+                    "Que Dios es una energía o fuerza impersonal que habita en la naturaleza.",
+                    "Que Dios tuvo un cuerpo en el Antiguo Testamento y luego se volvió espíritu.",
+                    "Que sólo los ángeles pueden ver la forma física original del Padre."
+                ],
+                correct: 0,
+                explanation: "Dios en su esencia divina es espíritu puro e inmaterial (Juan 4:24). Por ello no se le puede representar mediante esculturas o imágenes hechas por manos humanas.",
+                scripture: "Juan 4:24 • 1 Timoteo 1:17 • Deuteronomio 4:15-16"
+            },
+            {
+                category: "CFW Cap. 2 • Párrafo 1",
+                question: "¿Qué enseña la Confesión sobre la 'Inmutabilidad' de Dios?",
+                options: [
+                    "Que Dios cambia sus decisiones cuando los hombres oran con mucha fe.",
+                    "Que Dios nunca cambia en su ser, carácter, propósitos ni en sus promesas eternas.",
+                    "Que Dios evoluciona a medida que la historia humana avanza.",
+                    "Que sólo el Hijo es inmutable, pero el Padre cambia según la época."
+                ],
+                correct: 1,
+                explanation: "La inmutabilidad significa que en Dios no hay mudanza ni sombra de variación (Santiago 1:17). Su carácter y su voluntad perfecta permanecen para siempre.",
+                scripture: "Malaquías 3:6 • Santiago 1:17 • Salmo 102:26-27"
+            },
+            {
+                category: "CFW Cap. 2 • Párrafo 2",
+                question: "¿Qué es la 'Aseidad' o Autosuficiencia de Dios según el Párrafo 2?",
+                options: [
+                    "Que Dios necesitaba crear a la humanidad para no sentirse solo en la eternidad.",
+                    "Que Dios recibe fuerza y poder de las alabanzas de su pueblo eclesial.",
+                    "Que Dios tiene toda la vida, gloria y bendición en Sí mismo y no necesita de nada ni nadie.",
+                    "Que Dios depende del libre albedrío humano para llevar a cabo sus planes."
+                ],
+                correct: 2,
+                explanation: "Dios es totalmente autosuficiente. Él no nos creó por necesidad ni por soledad, sino por la buena intención de su voluntad para manifestar su propia gloria.",
+                scripture: "Hechos 17:24-25 • Salmo 50:10-12 • Romanos 11:36"
+            },
+            {
+                category: "CFW Cap. 2 • Párrafo 3",
+                question: "En la doctrina de la Santísima Trinidad, ¿cuál es la relación personal eterna del HIJO respecto al Padre?",
+                options: [
+                    "El Hijo fue la primera criatura espiritual creada por el Padre.",
+                    "El Hijo es eternamente engendrado del Padre.",
+                    "El Hijo procede eternamente del Padre y del Espíritu Santo.",
+                    "El Hijo es una manifestación temporal que comenzó en Belén."
+                ],
+                correct: 1,
+                explanation: "El Párrafo 3 declara que el Hijo es 'eternamente engendrado del Padre'. No fue creado, sino que comparte la mismísima esencia divina eternamente con el Padre.",
+                scripture: "Juan 1:1,14 • Juan 3:16 • Hebreos 1:2-3"
+            },
+            {
+                category: "CFW Cap. 2 • Párrafo 3",
+                question: "¿Cuál es la distinción personal eterna del ESPÍRITU SANTO en la Trinidad?",
+                options: [
+                    "El Espíritu Santo es una fuerza activa sin personalidad divina.",
+                    "El Espíritu Santo es engendrado por el Hijo en el tiempo.",
+                    "El Espíritu Santo procede eternamente del Padre y del Hijo.",
+                    "El Espíritu Santo fue creado después de la resurrección de Cristo."
+                ],
+                correct: 2,
+                explanation: "La tradición reformada y el Credo Niceno confiesan que el Espíritu Santo procede eternamente del Padre y del Hijo (*Filioque*), siendo verdadero Dios igual en poder y gloria.",
+                scripture: "Juan 15:26 • Gálatas 4:6 • Romanos 8:9"
+            },
+            {
+                category: "CFW Cap. 2 • Párrafo 2",
+                question: "¿Cómo es el conocimiento de Dios (Omnisciencia) según la Confesión de Fe?",
+                options: [
+                    "Dios conoce el futuro adivinando lo que los hombres decidirán libremente.",
+                    "Todas las cosas están al descubierto ante Dios, su conocimiento es infinito e independiente de las criaturas.",
+                    "Dios decide olvidar los eventos futuros para no interferir con la historia.",
+                    "Dios sólo conoce lo que ya ha ocurrido en el pasado y en el presente."
+                ],
+                correct: 1,
+                explanation: "Para Dios no hay sorpresas ni incertidumbre. Su conocimiento es libre, absoluto e infalible; nada ocurre fuera de su soberana providencia.",
+                scripture: "Hebreos 4:13 • Salmo 147:5 • Isaías 46:9-10"
+            },
+            {
+                category: "CFW Cap. 2 • Párrafo 3",
+                question: "¿Cómo se resumen la sustancia y las personas en la Trinidad?",
+                options: [
+                    "Tres sustancias divinas que forman un solo acuerdo divino.",
+                    "Una persona divina que se transforma en tres modos distintos según el momento.",
+                    "Una sola sustancia divina, pero tres personas distintas: Padre, Hijo y Espíritu Santo.",
+                    "Tres dioses separados que trabajan en perfecta harmonía."
+                ],
+                correct: 2,
+                explanation: "Hay UN solo Dios verdadero (una esencia/sustancia), existente eternamente en TRES personas distintas de un mismo poder, gloria y eternidad.",
+                scripture: "1 Juan 5:7 • Mateo 28:19 • 2 Corintios 13:14"
+            }
+        ];
+
+        // 2. True or False Statements Data (CFW Cap. 2)
+        const tfQuestions = [
+            {
+                statement: "Dado que Dios es Omnipresente e Inmenso, podemos decir que Dios forma parte física de los árboles, rocas y planetas (Panteísmo).",
+                isTrue: false,
+                explanation: "MITO. Dios está presente en todas partes sustentando la creación, pero es infinitamente trascendente y distinto de las cosas creadas. Confundir a Dios con la naturaleza es panteísmo."
+            },
+            {
+                statement: "Los seres humanos pueden comprender exhaustivamente a Dios si estudian la Biblia con suficiente dedicación.",
+                isTrue: false,
+                explanation: "MITO. La Confesión enseña que Dios es 'Incomprensible'. Podemos conocerlo verdaderamente por su Revelación, pero las criaturas finitas nunca abarcarán la infinidad de Dios."
+            },
+            {
+                statement: "El Padre, el Hijo y el Espíritu Santo son de una misma sustancia, igual en poder y eternidad.",
+                isTrue: true,
+                explanation: "VERDADERO. Las tres personas de la Trinidad son verdaderamente el único Dios Altísimo, no habiendo ninguna subordinación de esencia entre ellos."
+            },
+            {
+                statement: "Cuando la Biblia dice que Dios 'se arrepintió', significa que Dios cometió un error o cambió su plan divino original.",
+                isTrue: false,
+                explanation: "MITO. Dios es inmutable. El lenguaje bíblico usa 'antropomorfismos' (lenguaje humano) para expresar cómo cambia el trato de Dios hacia el hombre cuando éste se arrepiente, sin que Dios cambie en su ser ni decreto."
+            },
+            {
+                statement: "Dios no le debe nada a ninguna de sus criaturas; por el contrario, toda criatura le debe la adoración, servicio y obediencia que Él requiera.",
+                isTrue: true,
+                explanation: "VERDADERO. Párrafo 2: Como Creador y Soberano Señor, Dios posee dominio absoluto y supremo sobre todo lo creado."
+            },
+            {
+                statement: "El Padre creó al Hijo en el principio de los tiempos, y luego el Hijo creó al Espíritu Santo.",
+                isTrue: false,
+                explanation: "MITO (Herencia del Arrianismo). El Hijo y el Espíritu Santo no son criaturas; son coeternos y coiguales con el Padre desde antes de la fundación del mundo."
+            }
+        ];
+
+        // 3. Sorter Attributes Data (Incomunicables vs Comunicables)
+        const sorterAttributes = [
+            {
+                name: "Inmutabilidad",
+                type: "incomunicable",
+                desc: "No cambia jamás en su ser, propósitos, promesas ni carácter divino.",
+                explanation: "Es INCOMUNICABLE. Los hombres cambian constantemente; solo Dios permanece absolutamente inmutable."
+            },
+            {
+                name: "Justicia",
+                type: "comunicable",
+                desc: "Equidad, rectitud y cumplimiento de la ley moral divina.",
+                explanation: "Es COMUNICABLE. Aunque la justicia de Dios es infinita y perfecta, Dios capacita al ser humano para reflejar la justicia en sus actos."
+            },
+            {
+                name: "Omnipresencia / Inmensidad",
+                type: "incomunicable",
+                desc: "No está limitado por el espacio; está presente en todo lugar con la plenitud de su ser.",
+                explanation: "Es INCOMUNICABLE. Ninguna criatura puede estar en dos lugares al mismo tiempo."
+            },
+            {
+                name: "Amor y Misericordia",
+                type: "comunicable",
+                desc: "Bondad, afecto, perdón y compasión hacia los necesitados.",
+                explanation: "Es COMUNICABLE. Fuimos creados a imagen de Dios para amar y mostrar misericordia al prójimo."
+            },
+            {
+                name: "Eternidad",
+                type: "incomunicable",
+                desc: "Sin principio ni fin de días; existe por encima de la línea del tiempo.",
+                explanation: "Es INCOMUNICABLE. Aunque el alma humana vivirá para siempre en el futuro, los hombres tuvieron un punto de inicio; solo Dios es eterno de eternidad a eternidad."
+            },
+            {
+                name: "Sabiduría",
+                type: "comunicable",
+                desc: "Capacidad de aplicar el conocimiento puro para los fines mejores y más santos.",
+                explanation: "Es COMUNICABLE. Dios concede sabiduría a los hombres a través de su Palabra y su Espíritu Santo (Santiago 1:5)."
+            },
+            {
+                name: "Omnipotencia",
+                type: "incomunicable",
+                desc: "Poder ilimitado para realizar todo lo que concuerde con su santa voluntad.",
+                explanation: "Es INCOMUNICABLE. El poder del ser humano es sumamente limitado; sólo Dios es Todopoderoso."
+            },
+            {
+                name: "Santidad",
+                type: "comunicable",
+                desc: "Pureza moral total, apartado del pecado y consagrado a lo bueno.",
+                explanation: "Es COMUNICABLE. Dios nos ordena: 'Sed santos, porque yo soy santo' (1 Pedro 1:16), mediante la santificación del Espíritu."
+            }
+        ];
+
+        // 4. Discussion Wheel Questions (CFW Cap. 2)
+        const wheelQuestions = [
+            "¿De qué manera te reconforta en tus momentos de prueba saber que Dios es absolutamente Inmutable (no cambia)?",
+            "¿Por qué es liberador comprender que Dios es Autosuficiente y no nos creó por necesidad ni soledad?",
+            "¿Cómo influye la doctrina de la Santísima Trinidad en la forma en que oramos al Padre, por el Hijo y en el Espíritu?",
+            "¿Qué diferencia práctica hay entre adorar al Dios vivo y verdadero versus adorar 'imágenes' o conceptos humanos de Dios?",
+            "¿Cómo podemos reflejar en nuestro hogar y trabajo los atributos comunicables de Dios (como la justicia, el amor y la veracidad)?",
+            "¿Por qué la afirmación de que Dios es Soberano e Infinito nos lleva a rendirle un culto reverente y lleno de temor filial?"
+        ];
+
+        /* ----------------------------------------------------
+           APPLICATION STATE & AUDIO SYNTHESIZER
+        ---------------------------------------------------- */
+        let state = {
+            soundEnabled: true,
+            scores: { A: 0, B: 0, C: 0 },
+            triviaIndex: 0,
+            triviaPoints: 0,
+            tfIndex: 0,
+            sorterIndex: 0,
+            sorterCorrect: 0
+        };
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playSound(type) {
+            if (!state.soundEnabled) return;
+            try {
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(450, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.05);
+                } else if (type === 'correct') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                    osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08); // E5
+                    osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.16); // G5
+                    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.35);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(170, audioCtx.currentTime + 0.12);
+                    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.28);
+                } else if (type === 'spin') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(650, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.02, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.03);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.03);
+                }
+            } catch (e) {
+                // Audio context fallback
+            }
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            const icon = document.getElementById('soundIcon');
+            icon.className = state.soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark text-rose-400';
+        }
+
+        /* ----------------------------------------------------
+           NAVIGATION & MODAL LOGIC
+        ---------------------------------------------------- */
+        function switchTab(viewName) {
+            playSound('click');
+            const views = ['dashboardView', 'triviaView', 'tfView', 'sorterView', 'wheelView'];
+            views.forEach(v => {
+                const el = document.getElementById(v);
+                if (el) el.classList.add('hidden');
+            });
+            const target = document.getElementById(viewName + 'View');
+            if (target) target.classList.remove('hidden');
+        }
+
+        function toggleTeamModal() {
+            playSound('click');
+            const modal = document.getElementById('teamModal');
+            modal.classList.toggle('hidden');
+            updateModalScoreDisplays();
+        }
+
+        function updateScore(team, delta) {
+            state.scores[team] = Math.max(0, state.scores[team] + delta);
+            updateModalScoreDisplays();
+            updateTopBarScores();
+            if (delta > 0) playSound('correct');
+        }
+
+        function resetScores() {
+            state.scores = { A: 0, B: 0, C: 0 };
+            updateModalScoreDisplays();
+            updateTopBarScores();
+            playSound('click');
+        }
+
+        function updateModalScoreDisplays() {
+            document.getElementById('modalScoreA').innerText = state.scores.A;
+            document.getElementById('modalScoreB').innerText = state.scores.B;
+            document.getElementById('modalScoreC').innerText = state.scores.C;
+        }
+
+        function updateTopBarScores() {
+            document.getElementById('scoreTeamA').innerText = state.scores.A;
+            document.getElementById('scoreTeamB').innerText = state.scores.B;
+            document.getElementById('scoreTeamC').innerText = state.scores.C;
+        }
+
+        /* ----------------------------------------------------
+           TRIVIA MODE LOGIC (CFW CAP 2)
+        ---------------------------------------------------- */
+        function startTriviaMode() {
+            state.triviaIndex = 0;
+            state.triviaPoints = 0;
+            renderTriviaQuestion();
+            switchTab('trivia');
+        }
+
+        function renderTriviaQuestion() {
+            const q = triviaQuestions[state.triviaIndex];
+            document.getElementById('triviaProgressText').innerText = `Pregunta ${state.triviaIndex + 1} de ${triviaQuestions.length}`;
+            document.getElementById('triviaScoreBadge').innerText = `Puntos: ${state.triviaPoints}`;
+            document.getElementById('triviaCategory').innerText = q.category;
+            document.getElementById('triviaQuestionText').innerText = q.question;
+
+            const container = document.getElementById('triviaOptionsContainer');
+            container.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 bg-slate-900 hover:bg-slate-700/80 border border-slate-700 rounded-xl font-medium text-slate-200 text-sm sm:text-base transition flex items-center justify-between group";
+                btn.onclick = () => selectTriviaOption(idx, q.correct);
+                btn.innerHTML = `
+                    <span class="pr-3">${opt}</span>
+                    <i class="fa-regular fa-circle text-slate-500 group-hover:text-amber-400 transition shrink-0"></i>
+                `;
+                container.appendChild(btn);
+            });
+
+            document.getElementById('triviaExplanationBox').classList.add('hidden');
+            document.getElementById('triviaNextBtn').classList.add('hidden');
+        }
+
+        function selectTriviaOption(selectedIdx, correctIdx) {
+            const container = document.getElementById('triviaOptionsContainer');
+            const buttons = container.querySelectorAll('button');
+            const q = triviaQuestions[state.triviaIndex];
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === correctIdx) {
+                    btn.className = "w-full text-left p-4 bg-emerald-950/80 border-2 border-emerald-500 rounded-xl font-bold text-emerald-200 text-sm sm:text-base flex items-center justify-between";
+                    btn.innerHTML += `<i class="fa-solid fa-circle-check text-emerald-400 text-xl shrink-0 ml-2"></i>`;
+                } else if (idx === selectedIdx && selectedIdx !== correctIdx) {
+                    btn.className = "w-full text-left p-4 bg-rose-950/80 border-2 border-rose-500 rounded-xl font-medium text-rose-200 text-sm sm:text-base flex items-center justify-between";
+                    btn.innerHTML += `<i class="fa-solid fa-circle-xmark text-rose-400 text-xl shrink-0 ml-2"></i>`;
+                }
+            });
+
+            if (selectedIdx === correctIdx) {
+                playSound('correct');
+                state.triviaPoints += 100;
+                document.getElementById('triviaScoreBadge').innerText = `Puntos: ${state.triviaPoints}`;
+                const selectedTeam = document.getElementById('triviaTeamSelect').value;
+                updateScore(selectedTeam, 1);
+            } else {
+                playSound('wrong');
+            }
+
+            document.getElementById('triviaExplanationText').innerText = q.explanation;
+            document.getElementById('triviaScriptureRef').innerText = `Referencias Bíblicas: ${q.scripture}`;
+            document.getElementById('triviaExplanationBox').classList.remove('hidden');
+            document.getElementById('triviaNextBtn').classList.remove('hidden');
+        }
+
+        function nextTriviaQuestion() {
+            playSound('click');
+            state.triviaIndex++;
+            if (state.triviaIndex < triviaQuestions.length) {
+                renderTriviaQuestion();
+            } else {
+                alert(`¡Has completado el Reto de Trivia sobre el Cap. 2! Puntuación final: ${state.triviaPoints} pts.`);
+                switchTab('dashboard');
+            }
+        }
+
+        /* ----------------------------------------------------
+           TRUE / FALSE MODE LOGIC
+        ---------------------------------------------------- */
+        function startTrueFalseMode() {
+            state.tfIndex = 0;
+            renderTFQuestion();
+            switchTab('tf');
+        }
+
+        function renderTFQuestion() {
+            const item = tfQuestions[state.tfIndex];
+            document.getElementById('tfProgressText').innerText = `Caso ${state.tfIndex + 1} de ${tfQuestions.length}`;
+            document.getElementById('tfStatementText').innerText = item.statement;
+            
+            document.getElementById('tfFeedbackBox').classList.add('hidden');
+            document.getElementById('tfNextBtn').classList.add('hidden');
+            document.getElementById('tfButtonsGroup').style.pointerEvents = 'auto';
+            document.getElementById('tfButtonsGroup').style.opacity = '1';
+        }
+
+        function answerTrueFalse(userChoice) {
+            const item = tfQuestions[state.tfIndex];
+            const isCorrect = (userChoice === item.isTrue);
+
+            if (isCorrect) {
+                playSound('correct');
+                const selectedTeam = document.getElementById('tfTeamSelect').value;
+                updateScore(selectedTeam, 1);
+            } else {
+                playSound('wrong');
+            }
+
+            document.getElementById('tfButtonsGroup').style.pointerEvents = 'none';
+            document.getElementById('tfButtonsGroup').style.opacity = '0.5';
+
+            const badge = document.getElementById('tfResultBadge');
+            if (isCorrect) {
+                badge.className = "font-bold text-base flex items-center space-x-2 text-emerald-400";
+                badge.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>¡CORRECTO!</span>`;
+            } else {
+                badge.className = "font-bold text-base flex items-center space-x-2 text-rose-400";
+                badge.innerHTML = `<i class="fa-solid fa-circle-xmark"></i><span>INCORRECTO</span>`;
+            }
+
+            document.getElementById('tfExplanationText').innerText = item.explanation;
+            document.getElementById('tfFeedbackBox').classList.remove('hidden');
+            document.getElementById('tfNextBtn').classList.remove('hidden');
+        }
+
+        function nextTFQuestion() {
+            playSound('click');
+            state.tfIndex++;
+            if (state.tfIndex < tfQuestions.length) {
+                renderTFQuestion();
+            } else {
+                alert("¡Has completado las afirmaciones de Verdad o Mito sobre Dios y la Trinidad!");
+                switchTab('dashboard');
+            }
+        }
+
+        /* ----------------------------------------------------
+           ATTRIBUTE CLASSIFIER LOGIC
+        ---------------------------------------------------- */
+        function startSorterMode() {
+            state.sorterIndex = 0;
+            state.sorterCorrect = 0;
+            renderAttributeCard();
+            switchTab('sorter');
+        }
+
+        function renderAttributeCard() {
+            const attr = sorterAttributes[state.sorterIndex];
+            document.getElementById('sorterProgressText').innerText = `Atributo ${state.sorterIndex + 1} de ${sorterAttributes.length}`;
+            document.getElementById('sorterScoreText').innerText = `Aciertos: ${state.sorterCorrect}`;
+            document.getElementById('attributeTitle').innerText = attr.name;
+            document.getElementById('attributeDesc').innerText = attr.desc;
+
+            document.getElementById('sorterFeedback').classList.add('hidden');
+            document.getElementById('sorterNextBtn').classList.add('hidden');
+            document.getElementById('sorterButtons').style.pointerEvents = 'auto';
+            document.getElementById('sorterButtons').style.opacity = '1';
+        }
+
+        function classifyAttribute(chosenType) {
+            const attr = sorterAttributes[state.sorterIndex];
+            const isCorrect = (chosenType === attr.type);
+
+            if (isCorrect) {
+                playSound('correct');
+                state.sorterCorrect++;
+                document.getElementById('sorterScoreText').innerText = `Aciertos: ${state.sorterCorrect}`;
+                const selectedTeam = document.getElementById('sorterTeamSelect').value;
+                updateScore(selectedTeam, 1);
+            } else {
+                playSound('wrong');
+            }
+
+            document.getElementById('sorterButtons').style.pointerEvents = 'none';
+            document.getElementById('sorterButtons').style.opacity = '0.5';
+
+            const badge = document.getElementById('sorterBadge');
+            if (isCorrect) {
+                badge.className = "font-bold text-sm flex items-center space-x-2 text-emerald-400";
+                badge.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>¡Respuesta Correcta! (${attr.type.toUpperCase()})</span>`;
+            } else {
+                badge.className = "font-bold text-sm flex items-center space-x-2 text-rose-400";
+                badge.innerHTML = `<i class="fa-solid fa-circle-xmark"></i><span>Incorrecto. Es un atributo ${attr.type.toUpperCase()}</span>`;
+            }
+
+            document.getElementById('sorterExplanation').innerText = attr.explanation;
+            document.getElementById('sorterFeedback').classList.remove('hidden');
+            document.getElementById('sorterNextBtn').classList.remove('hidden');
+        }
+
+        function nextAttribute() {
+            playSound('click');
+            state.sorterIndex++;
+            if (state.sorterIndex < sorterAttributes.length) {
+                renderAttributeCard();
+            } else {
+                alert(`¡Has finalizado el Clasificador de Atributos! Aciertos: ${state.sorterCorrect} de ${sorterAttributes.length}.`);
+                switchTab('dashboard');
+            }
+        }
+
+        /* ----------------------------------------------------
+           WHEEL OF REFLECTION LOGIC
+        ---------------------------------------------------- */
+        let isSpinning = false;
+        let wheelAngle = 0;
+
+        function startWheelMode() {
+            switchTab('wheel');
+            setTimeout(drawWheel, 100);
+        }
+
+        function drawWheel() {
+            const canvas = document.getElementById('wheelCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const numSlices = wheelQuestions.length;
+            const radius = canvas.width / 2;
+            const sliceAngle = (2 * Math.PI) / numSlices;
+
+            const colors = ['#1b2a4a', '#3d5a45', '#5c1d24', '#c58b54', '#2d3748', '#4a5568'];
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < numSlices; i++) {
+                const angle = wheelAngle + i * sliceAngle;
+                ctx.beginPath();
+                ctx.fillStyle = colors[i % colors.length];
+                ctx.moveTo(radius, radius);
+                ctx.arc(radius, radius, radius - 4, angle, angle + sliceAngle);
+                ctx.lineTo(radius, radius);
+                ctx.fill();
+                ctx.strokeStyle = '#d4af37';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Text label on wheel
+                ctx.save();
+                ctx.translate(radius, radius);
+                ctx.rotate(angle + sliceAngle / 2);
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#f9f6f0';
+                ctx.font = 'bold 12px "Plus Jakarta Sans"';
+                ctx.fillText(`Pregunta #${i + 1}`, radius - 18, 4);
+                ctx.restore();
+            }
+
+            // Center Knob
+            ctx.beginPath();
+            ctx.arc(radius, radius, 24, 0, 2 * Math.PI);
+            ctx.fillStyle = '#d4af37';
+            ctx.fill();
+            ctx.strokeStyle = '#1b2a4a';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+        }
+
+        function spinWheel() {
+            if (isSpinning) return;
+            isSpinning = true;
+            playSound('spin');
+
+            const spinBtn = document.getElementById('spinBtn');
+            spinBtn.disabled = true;
+            spinBtn.classList.add('opacity-50');
+
+            document.getElementById('wheelQuestionBox').classList.add('hidden');
+
+            const totalRounds = 5 + Math.random() * 3;
+            const targetRotation = totalRounds * 2 * Math.PI;
+            const duration = 3500;
+            const startTime = performance.now();
+            const startAngle = wheelAngle;
+
+            function animateWheel(time) {
+                const elapsed = time - startTime;
+                if (elapsed < duration) {
+                    const progress = elapsed / duration;
+                    const easeOut = 1 - Math.pow(1 - progress, 3);
+                    wheelAngle = startAngle + targetRotation * easeOut;
+                    drawWheel();
+                    if (Math.random() < 0.1) playSound('spin');
+                    requestAnimationFrame(animateWheel);
+                } else {
+                    wheelAngle = startAngle + targetRotation;
+                    drawWheel();
+                    isSpinning = false;
+                    spinBtn.disabled = false;
+                    spinBtn.classList.remove('opacity-50');
+
+                    const numSlices = wheelQuestions.length;
+                    const sliceAngle = (2 * Math.PI) / numSlices;
+                    const normalizedAngle = (wheelAngle + Math.PI / 2) % (2 * Math.PI);
+                    const selectedIdx = Math.floor((2 * Math.PI - (normalizedAngle % (2 * Math.PI))) / sliceAngle) % numSlices;
+
+                    showWheelQuestion(wheelQuestions[selectedIdx]);
+                }
+            }
+
+            requestAnimationFrame(animateWheel);
+        }
+
+        function showWheelQuestion(question) {
+            playSound('correct');
+            document.getElementById('wheelQuestionText').innerText = question;
+            document.getElementById('wheelQuestionBox').classList.remove('hidden');
+        }
+
+        window.onload = function() {
+            updateTopBarScores();
+        };
+    </script>
+</body>
+</html>
